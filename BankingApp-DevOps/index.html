@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banking Application</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img src="images/bank-logo.png" alt="Bank Logo" class="logo" />
+        <h1>Banking Application</h1>
+      </header>
+      <main>
+        <div class="button-group">
+          <button onclick="callMicroservice('internetBanking')">
+            Internet Banking Service
+          </button>
+          <button onclick="callMicroservice('withdraw')">
+            Withdraw Service
+          </button>
+          <button onclick="callMicroservice('deposit')">Deposit Service</button>
+          <button onclick="callMicroservice('customerCare')">
+            Customer Care Service
+          </button>
+        </div>
+        <div id="response" class="response"></div>
+      </main>
+      <footer>
+        <p>&copy; 2025 KMIT Solutions Services. All rights reserved.</p>
+      </footer>
+    </div>
+    <script>
+      function callMicroservice(service) {
+        const urls = {
+          internetBanking:
+            "http://localhost:8080/internet-banking/internet-banking",
+          withdraw: "http://localhost:8080/withdraw/withdraw",
+          deposit: "http://localhost:8080/deposit/deposit",
+          customerCare: "http://localhost:8080/customer-care/customer-care",
+        };
+        fetch(urls[service])
+          .then((response) => response.text())
+          .then((data) => {
+            document.getElementById("response").innerText = data;
+          })
+          .catch((error) => {
+            document.getElementById("response").innerText =
+              "Error calling microservice: " + error;
+          });
+      }
+    </script>
+  </body>
+</html>

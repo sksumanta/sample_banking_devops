@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Banking Application</title>
+</head>
+
+<body>
+
+<h2>Banking Microservices</h2>
+
+<button onclick="callMicroservice('internetBanking')">
+Internet Banking
+</button>
+
+<button onclick="callMicroservice('withdraw')">
+Withdraw
+</button>
+
+<button onclick="callMicroservice('deposit')">
+Deposit
+</button>
+
+<button onclick="callMicroservice('customerCare')">
+Customer Care
+</button>
+
+<h3 id="response"></h3>
+
+<script>
+
+function callMicroservice(service){
+
+const urls = {
+
+internetBanking : "http://localhost:8085/api/internet-banking",
+withdraw : "http://localhost:8085/api/withdraw",
+deposit : "http://localhost:8085/api/deposit",
+customerCare : "http://localhost:8085/api/customer-care"
+
+}
+
+fetch(urls[service])
+
+.then(res => res.text())
+
+.then(data => {
+
+document.getElementById("response").innerText = data
+
+})
+
+.catch(err => {
+
+document.getElementById("response").innerText = "Error : "+err
+
+})
+
+}
+
+</script>
+
+</body>
+
+</html>
